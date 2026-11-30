@@ -1,10 +1,10 @@
 <div align="center">
 
-# 王嘉豪 · daydream-wjh
+# daydream-wjh
 
 **把「只能这么用」的东西，改成能用的工具**
 
-电气工程本科 → 计算机技术硕士 · 配网继电保护工程师 · 业余折腾麻将 AI 与系统工具
+系统工具 · 麻将 AI · 单文件交付
 
 <img src="https://komarev.com/ghpvc/?username=daydream-wjh&label=VISITORS&color=2459d3&style=flat-square" alt="visitors">
 
@@ -12,13 +12,13 @@
 
 ---
 
-## 现在
+## 在做什么
 
 | | |
 | --- | --- |
-| **本职** | 电力行业，配电网继电保护：定值整定、备自投校验、停电转负荷 |
 | **正在做** | [`edp-swap-macos-client`](https://github.com/daydream-wjh/edp-swap-macos-client) —— 一块只有 Windows 驱动的硬件加密 U 盘，让它在 macOS 上能正常读写 |
 | **长期在啃** | 非完全信息博弈的工程化：[`mahjong-rl-trainer`](https://github.com/daydream-wjh/mahjong-rl-trainer) 从规则引擎做到 PPO 自我对弈，已经四代 |
+| **顺带在做** | 电力/工控场景的内部工具，把多步操作压成单文件网页 |
 | **技术栈** | Python / PyTorch / Java / Spring Cloud / Swift / 逆向与二进制分析 / 单文件前端 |
 
 ---
@@ -27,12 +27,12 @@
 
 ### 1. [edp-swap-macos-client](https://github.com/daydream-wjh/edp-swap-macos-client) · 在 macOS 上驱动一块加密 U 盘
 
-单位配发的 EAGET EDP 加密 U 盘出厂只支持 Windows：靠厂商的内核过滤驱动把加密块设备翻译成盘符，插到 Mac 上只剩一个 10.5 MB 的只读启动区，**56.6 GB 的交换区完全看不见**。
+某类硬件加密 U 盘出厂只支持 Windows：靠厂商的内核过滤驱动把加密块设备翻译成盘符，插到 Mac 上只剩一个 10.5 MB 的只读启动区，**56.6 GB 的交换区完全看不见**。
 
 macOS 开了 SIP 不让加载第三方 kext，也没有 Apple 签名的 DriverKit entitlement —— 这条内核路走不通，只能在用户态做等价模拟。
 
 ```
-Windows：密文扇区 → EdpEDisk.sys（内核过滤驱动）→ 明文块设备 → 盘符
+Windows：密文扇区 → 厂商内核过滤驱动 → 明文块设备 → 盘符
 macOS  ：密文扇区 → 用户态 SM4-ECB 解密 → 本机稀疏镜像 → /Volumes/交换区
                                           ↑ 保存时加密写回 + 逐扇区回读校验
 ```
@@ -63,7 +63,7 @@ Suphx 式牌面特征 + stable-baselines PPO2 + 自定义 ResNet 策略，用专
 <img src="https://raw.githubusercontent.com/daydream-wjh/distribution-alarm-query/main/docs/preview.png" width="720" alt="配电网告警快速查询界面">
 <sub>界面中的告警全部来自仓库内的模拟数据，不含任何真实站点信息。</sub>
 
-调度员查一条线路的接地告警，原本要在主站里依次选数据库、设时间、配条件。这个工具把它压成 **选时间 → 选表 → 点查询** 三步。
+查一条线路的接地告警，原本要在主站里依次选数据库、设时间、配条件。这个工具把它压成 **选时间 → 选表 → 点查询** 三步。
 
 - **一个 `index.html` 就是全部**：约 2300 行，无构建、无 npm、无后端，拷过去双击就能用
 - 覆盖 5 张告警表，支持按字段叠加筛选条件、条件组合保存复用、Excel/CSV 导出与分批全量导出
@@ -103,7 +103,7 @@ Suphx 式牌面特征 + stable-baselines PPO2 + 自定义 ResNet 策略，用专
 | [mnist-realtime-recognition](https://github.com/daydream-wjh/mnist-realtime-recognition) | 浏览器画板写字 → ResNet18 实时返回预测与置信度，Flask 一键跑 |
 | [cgan-mnist](https://github.com/daydream-wjh/cgan-mnist) | 条件 GAN 生成指定类别手写数字，含逐轮样例、检查点与 Gradio 采样界面 |
 | [dlib-face-expression-v2](https://github.com/daydream-wjh/dlib-face-expression-v2) | 68 关键点几何特征做 xlsx 数据集，四个分类器横向对比 + PSO 搜 SVM 超参 |
-| [dlib-face-expression](https://github.com/daydream-wjh/dlib-face-expression) | 不训练网络，几何比例喂 KNN 做实时表情识别（2019 小组项目，已获软著）· *fork* |
+| [dlib-face-expression](https://github.com/daydream-wjh/dlib-face-expression) | 不训练网络，几何比例喂 KNN 做实时表情识别 · *fork* |
 | [brain-hemorrhage-edema-competition](https://github.com/daydream-wjh/brain-hemorrhage-edema-competition) | 脑出血/水肿影像竞赛工作区：四张表的逐字段说明与探索性分析（**建模尚未开始**） |
 
 ### 🀄 麻将 AI
@@ -150,7 +150,7 @@ Suphx 式牌面特征 + stable-baselines PPO2 + 自定义 ResNet 策略，用专
 
 ## 📖 参考与延伸阅读
 
-我 Star 过的仓库不多，但都是真的会翻回去看的。按主题列一部分：
+这里 Star 过的仓库不多，但都是真的会翻回去看的。按主题列一部分：
 
 **麻将 AI 与博弈**
 
@@ -182,6 +182,6 @@ Suphx 式牌面特征 + stable-baselines PPO2 + 自定义 ResNet 策略，用专
 
 如果这里的某个仓库帮你省了点时间、或者给过你思路，**点个 ⭐ Star** 是最直接的支持 —— 也让我知道接下来该把精力放在哪个项目上。
 
-有问题、建议，或者发现某份文档跟代码对不上，开个 issue 就行，我都会看。
+有问题、建议，或者发现某份文档跟代码对不上，开个 issue 就行，都会看。
 
 <sub>所有仓库的 README 都是照着代码实际内容写的，包括已知问题、未完成的部分和踩过的坑，不会只写漂亮话。</sub>
