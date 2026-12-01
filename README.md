@@ -18,7 +18,7 @@
 | --- | --- |
 | **正在做** | [`edp-swap-macos-client`](https://github.com/daydream-wjh/edp-swap-macos-client) —— 一块只有 Windows 驱动的硬件加密 U 盘，让它在 macOS 上能正常读写 |
 | **长期在啃** | 非完全信息博弈的工程化：[`mahjong-rl-trainer`](https://github.com/daydream-wjh/mahjong-rl-trainer) 从规则引擎做到 PPO 自我对弈，已经四代 |
-| **顺带在做** | 电力/工控场景的内部工具，把多步操作压成单文件网页 |
+| **顺带在做** | 电力/工控场景的内部工具，把多步操作压成单文件网页（**代码不公开，仅保留思路**） |
 | **技术栈** | Python / PyTorch / Java / Spring Cloud / Swift / 逆向与二进制分析 / 单文件前端 |
 
 ---
@@ -58,10 +58,9 @@ Suphx 式牌面特征 + stable-baselines PPO2 + 自定义 ResNet 策略，用专
 
 ---
 
-### 3. [distribution-alarm-query](https://github.com/daydream-wjh/distribution-alarm-query) · 配电网告警快速查询
+### 3. 配电网告警快速查询 · 单文件交付
 
-<img src="https://raw.githubusercontent.com/daydream-wjh/distribution-alarm-query/main/docs/preview.png" width="720" alt="配电网告警快速查询界面">
-<sub>界面中的告警全部来自仓库内的模拟数据，不含任何真实站点信息。</sub>
+> 仓库已转为私有（涉及电网内部业务），这里只保留技术思路，不放代码与界面。
 
 查一条线路的接地告警，原本要在主站里依次选数据库、设时间、配条件。这个工具把它压成 **选时间 → 选表 → 点查询** 三步。
 
@@ -69,7 +68,7 @@ Suphx 式牌面特征 + stable-baselines PPO2 + 自定义 ResNet 策略，用专
 - 覆盖 5 张告警表，支持按字段叠加筛选条件、条件组合保存复用、Excel/CSV 导出与分批全量导出
 - 接口返回形态在不同版本主站上不统一，做了 `XML → JSON → 分隔符文本` 多层解析兜底；还能粘贴已有响应文本离线解析，不用反复打接口
 
-> 适合：做电力/工控内部工具，或者想看看「单文件交付」能做成什么样的人。
+> 适合：做电力/工控内部工具，或者想看看「单文件交付」能做成什么样的人。**这类工具通常不能开源**，能公开的只有做法本身。
 
 ---
 
@@ -118,7 +117,7 @@ Suphx 式牌面特征 + stable-baselines PPO2 + 自定义 ResNet 策略，用专
 
 | 仓库 | 一句话 |
 | --- | --- |
-| [distribution-alarm-query](https://github.com/daydream-wjh/distribution-alarm-query) | 配电网告警快速查询：单文件网页，多表筛选 + Excel 导出 + 响应离线解析 |
+| *（私有）* | 配电网告警快速查询：单文件网页，多表筛选 + Excel 导出 + 响应离线解析。业务涉密，不开源 |
 
 ### 🧩 DeepSeek Harness 插件
 
