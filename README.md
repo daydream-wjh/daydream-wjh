@@ -1,6 +1,6 @@
 <div align="center">
 
-# daydream-wjh · 王嘉豪
+# daydream-wjh
 
 **把「只能这么用」的东西，改成能用的工具**
 
