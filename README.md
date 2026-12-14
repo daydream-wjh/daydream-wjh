@@ -8,6 +8,8 @@
 
 <img src="https://komarev.com/ghpvc/?username=daydream-wjh&label=VISITORS&color=2459d3&style=flat-square" alt="visitors">
 
+<a href="#访客统计"><img src="https://visitor-badge.laobi.icu/badge?page_id=daydream-wjh.daydream-wjh&amp;left_text=Visitors&amp;logo=github" alt="访客统计"></a>
+
 </div>
 
 ---
@@ -181,3 +183,14 @@ Suphx 式牌面特征 + stable-baselines PPO2 + 自定义 ResNet 策略，用专
 有问题、建议，或者发现某份文档跟代码对不上，开个 issue 就行，都会看。
 
 <sub>所有仓库的 README 都是照着代码实际内容写的，包括已知问题、未完成的部分和踩过的坑，不会只写漂亮话。</sub>
+
+## 访客统计
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/visitor-stats/visitor-trend-dark.svg">
+  <img alt="访客趋势折线图：GitHub 官方流量统计的每日页面浏览量与独立访客数" src="docs/assets/visitor-stats/visitor-trend-light.svg" width="860">
+</picture>
+
+折线图数据来自 GitHub 官方 Traffic API：蓝线是每日页面浏览量（PV），橙线是每日独立访客数（UV，按日去重）。GitHub 只保留最近 14 天明细，[GitHub Actions 工作流](.github/workflows/visitor-stats.yml)每天把最新数据合并进[仓库内历史记录](docs/assets/visitor-stats/history.json)，再绘制成最近 30 天的趋势图（不足 30 天时展示已有全部天数）。
+
+顶部访客徽章由第三方按图片加载次数计数，与这里的 GitHub 官方流量口径不同，两者数值会有差异；徽章与图表都只与仓库页面有关。
